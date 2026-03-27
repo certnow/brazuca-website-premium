@@ -14,7 +14,7 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            background: #0f0f0f;
             color: #fff;
             overflow-x: hidden;
         }
@@ -24,46 +24,61 @@
             position: fixed;
             top: 0;
             width: 100%;
-            background: rgba(26, 26, 26, 0.95);
+            background: rgba(15, 15, 15, 0.98);
             backdrop-filter: blur(10px);
             z-index: 1000;
             padding: 1rem 2rem;
-            border-bottom: 1px solid rgba(255, 193, 7, 0.1);
+            border-bottom: 2px solid #FFC107;
+            box-shadow: 0 4px 20px rgba(255, 193, 7, 0.1);
         }
 
         .navbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
         }
 
         .logo {
-            font-size: 1.8rem;
+            font-size: 2rem;
             font-weight: 800;
-            background: linear-gradient(135deg, #FFC107 0%, #FF9800 100%);
+            background: linear-gradient(135deg, #FFC107 0%, #FF9800 50%, #4CAF50 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
             font-family: 'Playfair Display', serif;
+            letter-spacing: 2px;
         }
 
         .nav-links {
             display: flex;
-            gap: 2rem;
+            gap: 2.5rem;
             list-style: none;
         }
 
         .nav-links a {
             color: #fff;
             text-decoration: none;
-            transition: color 0.3s;
-            font-size: 0.95rem;
+            transition: all 0.3s;
+            font-size: 1rem;
+            font-weight: 600;
+            position: relative;
         }
 
-        .nav-links a:hover {
-            color: #FFC107;
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #FFC107;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
         }
 
         /* Hero Section */
@@ -73,7 +88,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a3a1a 100%);
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #0d2d0d 100%);
             position: relative;
             overflow: hidden;
         }
@@ -81,30 +96,31 @@
         .hero::before {
             content: '';
             position: absolute;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(255, 193, 7, 0.1) 0%, transparent 70%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 193, 7, 0.15) 0%, transparent 70%);
             border-radius: 50%;
-            top: -200px;
-            right: -200px;
-            animation: float 6s ease-in-out infinite;
+            top: -300px;
+            right: -300px;
+            animation: float 8s ease-in-out infinite;
         }
 
         @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
         }
 
         .hero-content {
             text-align: center;
             z-index: 10;
             animation: slideUp 0.8s ease-out;
+            max-width: 800px;
         }
 
         @keyframes slideUp {
             from {
                 opacity: 0;
-                transform: translateY(30px);
+                transform: translateY(40px);
             }
             to {
                 opacity: 1;
@@ -113,147 +129,205 @@
         }
 
         .hero h1 {
-            font-size: 4rem;
+            font-size: 4.5rem;
             font-family: 'Playfair Display', serif;
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
             background: linear-gradient(135deg, #FFC107 0%, #FF9800 50%, #4CAF50 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            letter-spacing: 3px;
+            font-weight: 800;
         }
 
         .hero p {
-            font-size: 1.3rem;
-            color: #ccc;
-            margin-bottom: 2rem;
+            font-size: 1.4rem;
+            color: #ddd;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 1px;
         }
 
         .cta-buttons {
             display: flex;
-            gap: 1rem;
+            gap: 1.5rem;
             justify-content: center;
             flex-wrap: wrap;
         }
 
         .btn {
-            padding: 1rem 2rem;
+            padding: 1.2rem 2.5rem;
             border: none;
             border-radius: 50px;
-            font-size: 1rem;
-            font-weight: 600;
+            font-size: 1.1rem;
+            font-weight: 700;
             cursor: pointer;
             transition: all 0.3s;
             text-decoration: none;
             display: inline-block;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
         .btn-primary {
             background: linear-gradient(135deg, #FFC107 0%, #FF9800 100%);
             color: #000;
+            box-shadow: 0 10px 30px rgba(255, 193, 7, 0.3);
         }
 
         .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(255, 193, 7, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 193, 7, 0.4);
         }
 
         .btn-secondary {
             background: transparent;
-            border: 2px solid #FFC107;
+            border: 3px solid #FFC107;
             color: #FFC107;
         }
 
         .btn-secondary:hover {
             background: #FFC107;
             color: #000;
+            transform: translateY(-5px);
         }
 
         /* Menu Section */
         .menu {
-            padding: 5rem 2rem;
-            max-width: 1200px;
+            padding: 6rem 2rem;
+            max-width: 1400px;
             margin: 0 auto;
         }
 
         .section-title {
-            font-size: 2.5rem;
+            font-size: 3rem;
             font-family: 'Playfair Display', serif;
             text-align: center;
-            margin-bottom: 3rem;
-            background: linear-gradient(135deg, #FFC107 0%, #FF9800 100%);
+            margin-bottom: 4rem;
+            background: linear-gradient(135deg, #FFC107 0%, #FF9800 50%, #4CAF50 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            letter-spacing: 2px;
         }
 
         .menu-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
         }
 
         .menu-card {
-            background: linear-gradient(135deg, rgba(255, 193, 7, 0.1) 0%, rgba(76, 175, 80, 0.1) 100%);
-            border: 1px solid rgba(255, 193, 7, 0.2);
-            border-radius: 15px;
-            padding: 2rem;
-            transition: all 0.3s;
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.08) 0%, rgba(76, 175, 80, 0.08) 100%);
+            border: 2px solid rgba(255, 193, 7, 0.2);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s;
             cursor: pointer;
+            display: flex;
+            flex-direction: column;
         }
 
         .menu-card:hover {
-            transform: translateY(-10px);
+            transform: translateY(-15px);
             border-color: #FFC107;
-            box-shadow: 0 15px 40px rgba(255, 193, 7, 0.2);
+            box-shadow: 0 20px 50px rgba(255, 193, 7, 0.25);
+        }
+
+        .menu-card-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .menu-card:hover .menu-card-image {
+            transform: scale(1.05);
+        }
+
+        .menu-card-content {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
         }
 
         .menu-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
             color: #FFC107;
+            font-weight: 700;
         }
 
         .menu-card p {
-            color: #aaa;
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
+            color: #bbb;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+            line-height: 1.6;
         }
 
         .price {
-            font-size: 1.3rem;
-            font-weight: 700;
+            font-size: 1.5rem;
+            font-weight: 800;
             color: #4CAF50;
+            margin-top: auto;
         }
 
         /* Contact Section */
         .contact {
-            padding: 5rem 2rem;
-            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
             text-align: center;
+            border-top: 2px solid #FFC107;
         }
 
         .contact-content {
-            max-width: 600px;
+            max-width: 700px;
             margin: 0 auto;
+        }
+
+        .contact-content p {
+            font-size: 1.2rem;
+            color: #ddd;
+            margin-bottom: 3rem;
+            line-height: 1.8;
         }
 
         .contact-info {
             display: flex;
-            gap: 2rem;
+            gap: 2.5rem;
             justify-content: center;
-            margin-top: 2rem;
+            margin-top: 3rem;
             flex-wrap: wrap;
         }
 
         .contact-item {
             flex: 1;
-            min-width: 200px;
+            min-width: 220px;
+            padding: 2rem;
+            background: rgba(255, 193, 7, 0.05);
+            border: 2px solid rgba(255, 193, 7, 0.2);
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            border-color: #FFC107;
+            box-shadow: 0 10px 30px rgba(255, 193, 7, 0.15);
+        }
+
+        .contact-item p {
+            font-size: 1rem;
+            color: #aaa;
+            margin-bottom: 1rem;
         }
 
         .contact-item a {
             color: #FFC107;
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
+            font-size: 1.1rem;
             transition: color 0.3s;
         }
 
@@ -263,30 +337,40 @@
 
         /* Footer */
         footer {
-            background: #0a0a0a;
-            padding: 2rem;
+            background: #000;
+            padding: 2.5rem;
             text-align: center;
             color: #666;
-            border-top: 1px solid rgba(255, 193, 7, 0.1);
+            border-top: 2px solid #FFC107;
+            font-weight: 600;
         }
 
         /* Responsive */
         @media (max-width: 768px) {
             .hero h1 {
-                font-size: 2.5rem;
+                font-size: 2.8rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
             }
 
             .nav-links {
-                gap: 1rem;
-                font-size: 0.85rem;
+                gap: 1.5rem;
+                font-size: 0.9rem;
             }
 
             .section-title {
-                font-size: 1.8rem;
+                font-size: 2.2rem;
             }
 
             .menu-grid {
                 grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
             }
         }
     </style>
@@ -299,7 +383,6 @@
             <ul class="nav-links">
                 <li><a href="#menu">Cardápio</a></li>
                 <li><a href="#contato">Contato</a></li>
-                <li><a href="#sobre">Sobre</a></li>
             </ul>
         </nav>
     </header>
@@ -310,7 +393,7 @@
             <h1>Sabores de Brasil</h1>
             <p>Milho no Pote, Hambúrgueres Artesanais e Muito Mais</p>
             <div class="cta-buttons">
-                <a href="https://wa.me/5561992278585" class="btn btn-primary">Pedir no WhatsApp</a>
+                <a href="https://wa.me/5561992278585" class="btn btn-primary">🍔 Pedir Agora</a>
                 <a href="#menu" class="btn btn-secondary">Ver Cardápio</a>
             </div>
         </div>
@@ -321,34 +404,57 @@
         <h2 class="section-title">Nosso Cardápio</h2>
         <div class="menu-grid">
             <div class="menu-card">
-                <h3>🌽 Milho no Pote</h3>
-                <p>Base cremosa com milho fresco. Escolha seus toppings favoritos!</p>
-                <div class="price">R$ 12,90</div>
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/93847495/8JyEi2jMvHYcEFXMpka2qC/brazuca-milho-pote-bS2DdxYMiohAhPXsWmt2ak.webp" alt="Milho no Pote" class="menu-card-image">
+                <div class="menu-card-content">
+                    <h3>🌽 Milho no Pote</h3>
+                    <p>Base cremosa com milho fresco. Escolha seus toppings favoritos: manteiga, queijo ralado, bacon crocante e muito mais!</p>
+                    <div class="price">R$ 12,90</div>
+                </div>
             </div>
+
             <div class="menu-card">
-                <h3>🍔 Smash Brazuca</h3>
-                <p>Pão, carne suculenta, queijo derretido e molho especial</p>
-                <div class="price">R$ 19,90</div>
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/93847495/8JyEi2jMvHYcEFXMpka2qC/brazuca-hamburger-smash-G5JFHnhrizy555pv5Ck9VS.webp" alt="Smash Brazuca" class="menu-card-image">
+                <div class="menu-card-content">
+                    <h3>🍔 Smash Brazuca</h3>
+                    <p>Pão tostado, carne suculenta, queijo derretido, bacon crocante, alface fresca e molho especial da casa.</p>
+                    <div class="price">R$ 19,90</div>
+                </div>
             </div>
+
             <div class="menu-card">
-                <h3>🥓 Smash Bacon</h3>
-                <p>Dupla de carnes com bacon crocante e queijo</p>
-                <div class="price">R$ 21,90</div>
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/93847495/8JyEi2jMvHYcEFXMpka2qC/brazuca-combo-VeXJtJbBVzqrbf2XMTm6mS.webp" alt="Combo Explosão" class="menu-card-image">
+                <div class="menu-card-content">
+                    <h3>🍟 Combo Explosão</h3>
+                    <p>Milho no pote + Hambúrguer artesanal + Batata frita crocante + Bebida gelada + Sobremesa. Tudo junto!</p>
+                    <div class="price">R$ 34,90</div>
+                </div>
             </div>
+
             <div class="menu-card">
-                <h3>🌽 Monte Seu Brazuca</h3>
-                <p>Personalize com 3 toppings à sua escolha</p>
-                <div class="price">R$ 15,90</div>
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/93847495/8JyEi2jMvHYcEFXMpka2qC/brazuca-milho-pote-bS2DdxYMiohAhPXsWmt2ak.webp" alt="Monte Seu Brazuca" class="menu-card-image">
+                <div class="menu-card-content">
+                    <h3>✨ Monte Seu Brazuca</h3>
+                    <p>Personalize seu milho no pote com 3 toppings à sua escolha. Manteiga, sal, queijo, bacon, alho e muito mais!</p>
+                    <div class="price">R$ 15,90</div>
+                </div>
             </div>
+
             <div class="menu-card">
-                <h3>🍟 Combo Explosão</h3>
-                <p>Milho + Hambúrguer + Bebida + Sobremesa</p>
-                <div class="price">R$ 34,90</div>
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/93847495/8JyEi2jMvHYcEFXMpka2qC/brazuca-hamburger-smash-G5JFHnhrizy555pv5Ck9VS.webp" alt="Smash Bacon" class="menu-card-image">
+                <div class="menu-card-content">
+                    <h3>🥓 Smash Bacon</h3>
+                    <p>Dupla de carnes suculentas com bacon crocante, queijo derretido, alface, tomate e molho especial.</p>
+                    <div class="price">R$ 21,90</div>
+                </div>
             </div>
+
             <div class="menu-card">
-                <h3>🥤 Bebidas Geladas</h3>
-                <p>Refrigerante, suco natural, água e muito mais</p>
-                <div class="price">A partir de R$ 4,90</div>
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/93847495/8JyEi2jMvHYcEFXMpka2qC/brazuca-combo-VeXJtJbBVzqrbf2XMTm6mS.webp" alt="Bebidas Geladas" class="menu-card-image">
+                <div class="menu-card-content">
+                    <h3>🥤 Bebidas Geladas</h3>
+                    <p>Refrigerante gelado, suco natural, água, cerveja e muito mais. Perfeito para acompanhar seus pratos!</p>
+                    <div class="price">A partir de R$ 4,90</div>
+                </div>
             </div>
         </div>
     </section>
@@ -357,7 +463,7 @@
     <section class="contact" id="contato">
         <h2 class="section-title">Entre em Contato</h2>
         <div class="contact-content">
-            <p>Estamos prontos para servir você com o melhor da culinária brasileira!</p>
+            <p>Estamos prontos para servir você com o melhor da culinária brasileira! Faça seu pedido agora!</p>
             <div class="contact-info">
                 <div class="contact-item">
                     <p>📱 WhatsApp</p>
@@ -377,7 +483,7 @@
 
     <!-- Footer -->
     <footer>
-        <p>&copy; 2026 Brazuca - Sabores de Brasil. Todos os direitos reservados.</p>
+        <p>&copy; 2026 Brazuca - Sabores de Brasil 🌽 | Todos os direitos reservados.</p>
     </footer>
 </body>
 </html>
